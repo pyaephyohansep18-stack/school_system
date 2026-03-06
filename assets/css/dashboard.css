@@ -1,0 +1,655 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-bg: #0f172a;       /* Darker Deep Blue */
+    --sidebar-bg-start: #134e5e; /* Premium Teal Gradient Start */
+    --sidebar-bg-end: #0f2027;   /* Premium Teal Gradient End */
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent-color: #00f2c3;     /* Neon Cyan for Highlights */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --menu-hover: rgba(0, 242, 195, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* --- Premium Sidebar (SCROLLABLE FIXED) --- */
+#sidebar {
+    min-width: 280px;
+    max-width: 280px;
+    background: linear-gradient(180deg, var(--sidebar-bg-start) 0%, var(--sidebar-bg-end) 100%);
+    color: #fff;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border-right: 1px solid var(--glass-border);
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+    z-index: 1000;
+
+    /* --- IMPORTANT FIX: Enable Scrolling --- */
+    height: 100vh;          /* Full Viewport Height */
+    position: sticky;       /* Stays fixed while body scrolls */
+    top: 0;                 /* Sticks to top */
+    overflow-y: auto;       /* Enables vertical scrolling */
+    scrollbar-width: thin;  /* For Firefox */
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+/* --- Custom Scrollbar Styling (Webkit/Chrome) --- */
+#sidebar::-webkit-scrollbar {
+    width: 5px; /* Thin scrollbar */
+}
+
+#sidebar::-webkit-scrollbar-track {
+    background: transparent; 
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1); /* Subtle default color */
+    border-radius: 10px;
+}
+
+#sidebar::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color); /* Neon Cyan on hover */
+    box-shadow: 0 0 5px var(--accent-color); /* Glowing effect */
+}
+
+#sidebar.active {
+    margin-left: -280px;
+}
+
+.sidebar-header {
+    padding: 30px 25px;
+    background: rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    position: sticky; /* Keep logo at top while scrolling menu */
+    top: 0;
+    z-index: 1001;
+    backdrop-filter: blur(5px); /* Blur effect behind logo */
+}
+
+.logo-text {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+    text-shadow: 0 0 10px rgba(0, 242, 195, 0.3);
+}
+
+.logo-text span {
+    color: var(--accent-color);
+}
+
+ul.components {
+    padding: 20px 15px;
+}
+
+ul.components li.menu-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    padding: 20px 15px 10px 15px;
+    font-weight: 600;
+}
+
+ul.components li {
+    margin-bottom: 5px;
+}
+
+ul.components li a {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+ul.components li a i {
+    margin-right: 15px;
+    font-size: 1.1rem;
+    width: 25px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+ul.components li a:hover {
+    color: #fff;
+    background: var(--menu-hover);
+    transform: translateX(5px);
+}
+
+ul.components li a:hover i {
+    color: var(--accent-color);
+}
+
+ul.components li a.active {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(0, 242, 195, 0.15) 0%, rgba(0,0,0,0) 100%);
+    border-left: 4px solid var(--accent-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-radius: 4px 12px 12px 4px;
+}
+
+ul.components li a.active i {
+    color: var(--accent-color);
+    text-shadow: 0 0 8px var(--accent-color);
+}
+
+.sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.2);
+    margin-top: auto; /* Pushes to bottom */
+}
+
+/* --- Content Area --- */
+#content {
+    width: 100%;
+    padding: 30px;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 10% 20%, rgba(0, 210, 211, 0.05) 0%, transparent 20%);
+    display: flex;
+    flex-direction: column;
+}
+
+.container-fluid {
+    flex: 1; /* Pushes footer down */
+}
+
+.navbar {
+    padding: 15px 25px;
+    background: rgba(21, 46, 53, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    
+    /* Notification Dropdown ကွယ်နေတာကို ဖြေရှင်းရန် */
+    position: relative;
+    z-index: 1050; 
+}
+
+/* Cards Premium */
+.card-custom {
+    background: rgba(21, 46, 53, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-custom::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card-custom:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 242, 195, 0.1);
+    border-color: rgba(0, 242, 195, 0.3);
+}
+
+.card-custom:hover::before {
+    opacity: 1;
+}
+
+.stat-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    opacity: 0.5;
+    transition: all 0.3s;
+}
+
+.card-custom:hover .stat-icon {
+    opacity: 1;
+    transform: scale(1.1) rotate(10deg);
+}
+
+.btn-toggle {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+.btn-toggle:hover {
+    background: var(--accent-color);
+    color: #000;
+}
+
+/* --- Premium Table Styles --- */
+.table-glass {
+    --bs-table-bg: transparent !important;
+    --bs-table-striped-bg: transparent !important;
+    --bs-table-hover-bg: transparent !important;
+    color: #ffffff !important;
+}
+
+.table-glass tbody tr {
+    background-color: rgba(21, 46, 53, 0.8) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.table-glass td, 
+.table-glass th {
+    background-color: transparent !important;
+    color: #ffffff !important;
+    border-bottom: none !important;
+    vertical-align: middle;
+    padding: 20px;
+}
+
+.table-glass td div,
+.table-glass td span,
+.table-glass td a {
+    color: #ffffff !important;
+}
+
+.table-glass tbody tr:hover {
+    background-color: rgba(0, 210, 211, 0.2) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.table-glass td:first-child {
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.table-glass td:last-child {
+    border-top-right-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+/* Badge Styles */
+.badge-premium {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.bg-active {
+    background: rgba(0, 242, 195, 0.15);
+    color: #00f2c3;
+    border: 1px solid rgba(0, 242, 195, 0.3);
+}
+
+.bg-inactive {
+    background: rgba(255, 99, 71, 0.15);
+    color: #ff6347;
+    border: 1px solid rgba(255, 99, 71, 0.3);
+}
+
+.avatar-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-color);
+}
+
+/* --- Premium Footer --- */
+.footer {
+    padding: 20px 0;
+    background: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid var(--glass-border);
+    margin-top: auto;
+    width: 100%;
+}
+
+.footer a {
+    transition: all 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--accent-color) !important;
+    text-shadow: 0 0 5px rgba(0, 210, 211, 0.5);
+}
+
+/* --- Premium Dropdown Sidebar Styles --- */
+ul.components li a.dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+ul.components li a.dropdown-toggle::after {
+    display: none;
+}
+
+.dropdown-icon {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+    opacity: 0.7;
+}
+
+a[aria-expanded="true"] .dropdown-icon {
+    transform: rotate(90deg);
+    color: var(--accent-color);
+    opacity: 1;
+}
+
+/* Submenu Styling */
+ul.list-unstyled.collapse {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 12px;
+    margin: 5px 10px;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+ul.list-unstyled.collapse li a {
+    padding: 12px 10px 12px 50px !important;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.7) !important;
+    border-left: none; 
+    border-radius: 8px;
+}
+
+ul.list-unstyled.collapse li a:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.05);
+    padding-left: 55px !important;
+}
+
+ul.list-unstyled.collapse li a.sub-active {
+    color: var(--accent-color) !important;
+    background: rgba(0, 242, 195, 0.1);
+    font-weight: 600;
+}
+
+ul.list-unstyled.collapse li a.sub-active::before {
+    content: '●';
+    margin-right: 10px;
+    font-size: 0.6rem;
+    color: var(--accent-color);
+}
+
+#sci-fi-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #0f172a;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.loader-content {
+    position: relative;
+    text-align: center;
+}
+
+.hologram-text {
+    font-family: 'Courier New', monospace;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00f2c3;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    position: relative;
+    animation: glitch 1s linear infinite;
+}
+
+.hologram-text::before,
+.hologram-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hologram-text::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.hologram-text::after {
+    left: -2px;
+    text-shadow: -1px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+.scan-line {
+    width: 100%;
+    height: 2px;
+    background: #00f2c3;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: scan 2s linear infinite;
+    box-shadow: 0 0 10px #00f2c3;
+}
+
+.system-status {
+    margin-top: 20px;
+    color: #94a3b8;
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.status-blink {
+    animation: blink 0.5s infinite;
+    color: #00f2c3;
+}
+
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes glitch {
+    2%, 64% { transform: translate(2px,0) skew(0deg); }
+    4%, 60% { transform: translate(-2px,0) skew(0deg); }
+    62% { transform: translate(0,0) skew(5deg); }
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(38px, 9999px, 81px, 0); }
+    20% { clip: rect(4px, 9999px, 86px, 0); }
+    40% { clip: rect(62px, 9999px, 14px, 0); }
+    60% { clip: rect(21px, 9999px, 7px, 0); }
+    80% { clip: rect(55px, 9999px, 32px, 0); }
+    100% { clip: rect(10px, 9999px, 66px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(24px, 9999px, 86px, 0); }
+    20% { clip: rect(82px, 9999px, 3px, 0); }
+    40% { clip: rect(4px, 9999px, 66px, 0); }
+    60% { clip: rect(56px, 9999px, 12px, 0); }
+    80% { clip: rect(15px, 9999px, 4px, 0); }
+    100% { clip: rect(82px, 9999px, 24px, 0); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hidden-loader {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-out;
+}
+
+/* --- Sci-Fi Loader Styles --- */
+#sci-fi-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: #0f172a; /* Deep Blue Background */
+    z-index: 99999; /* Always on top */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.loader-content {
+    position: relative;
+    text-align: center;
+    z-index: 2;
+}
+
+/* Glitch Text Effect */
+.hologram-text {
+    font-family: 'Courier New', monospace;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00f2c3;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    position: relative;
+    animation: glitch 1s linear infinite;
+}
+
+.hologram-text::before,
+.hologram-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hologram-text::before {
+    left: 2px;
+    text-shadow: -1px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.hologram-text::after {
+    left: -2px;
+    text-shadow: -1px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 1s infinite linear alternate-reverse;
+}
+
+/* Scanner Line */
+.scan-line {
+    width: 100%;
+    height: 2px;
+    background: #00f2c3;
+    position: absolute;
+    top: 0;
+    left: 0;
+    animation: scan 2s linear infinite;
+    box-shadow: 0 0 10px #00f2c3;
+    z-index: 1;
+}
+
+/* Status Text */
+.system-status {
+    margin-top: 20px;
+    color: #94a3b8;
+    font-family: monospace;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+}
+
+.status-blink {
+    animation: blink 0.5s infinite;
+    color: #00f2c3;
+}
+
+/* Animations */
+@keyframes scan {
+    0% { top: 0%; opacity: 0; }
+    50% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes glitch {
+    2%, 64% { transform: translate(2px,0) skew(0deg); }
+    4%, 60% { transform: translate(-2px,0) skew(0deg); }
+    62% { transform: translate(0,0) skew(5deg); }
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(38px, 9999px, 81px, 0); }
+    20% { clip: rect(4px, 9999px, 86px, 0); }
+    40% { clip: rect(62px, 9999px, 14px, 0); }
+    60% { clip: rect(21px, 9999px, 7px, 0); }
+    80% { clip: rect(55px, 9999px, 32px, 0); }
+    100% { clip: rect(10px, 9999px, 66px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(24px, 9999px, 86px, 0); }
+    20% { clip: rect(82px, 9999px, 3px, 0); }
+    40% { clip: rect(4px, 9999px, 66px, 0); }
+    60% { clip: rect(56px, 9999px, 12px, 0); }
+    80% { clip: rect(15px, 9999px, 4px, 0); }
+    100% { clip: rect(82px, 9999px, 24px, 0); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Hide Transition */
+.loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-out;
+}
+
+/* Dropdown Menu ကို အမြဲတမ်း အပေါ်ဆုံးမှာ ပေါ်စေရန် */
+.dropdown-menu {
+    z-index: 1060 !important;
+}

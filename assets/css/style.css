@@ -1,0 +1,114 @@
+:root {
+    --primary-color: #4e73df;
+    --secondary-color: #858796;
+    --sidebar-bg: #2c3e50;
+    --sidebar-hover: #34495e;
+    --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+    --text-dark: #5a5c69;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fc;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #2c3e50 10%, #22303e 100%);
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    margin-bottom: 8px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(78, 115, 223, 0.4);
+}
+
+.sidebar .brand-title {
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 1.2rem;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 20px;
+}
+
+.main-content {
+    padding: 30px;
+    background-color: #f8f9fc;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease;
+    background: #fff;
+    margin-bottom: 24px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e3e6f0;
+    padding: 20px;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-radius: 15px 15px 0 0 !important;
+}
+
+.stat-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+.stat-card .icon-box {
+    font-size: 2rem;
+    color: #dddfeb;
+}
+
+.stat-text {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+.stat-number {
+    color: #5a5c69;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.table {
+    color: var(--text-dark);
+}
+
+.table th {
+    font-weight: 600;
+    color: #4e73df;
+    border-top: none;
+}
